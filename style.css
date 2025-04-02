@@ -1,0 +1,77 @@
+
+body {
+  background-color: black;
+  color: lime;
+  font-family: 'Courier New', monospace;
+  padding: 20px;
+  text-shadow: 0 0 1px #0f0;
+}
+h1, h2 {
+  color: #0f0;
+  text-align: center;
+  margin-bottom: 16px;
+  text-shadow: 0 0 2px #0f0;
+}
+button {
+  background-color: black;
+  color: #0f0;
+  border: 2px solid #0f0;
+  padding: 8px 16px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+  margin: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+button:hover {
+  background-color: #0f0;
+  color: black;
+}
+input[type='text'] {
+  background-color: black;
+  color: #0f0;
+  border: 1px solid #0f0;
+  padding: 6px;
+  font-family: 'Courier New', monospace;
+}
+pre {
+  font-family: 'Courier New', monospace;
+  color: #0f0;
+  background: black;
+  padding: 10px;
+  line-height: 1.4;
+  white-space: pre;
+  border: 1px solid #0f0;
+  box-shadow: 0 0 5px #0f0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 0, 0.05),
+    rgba(0, 255, 0, 0.05) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+.log-box {
+  background: black;
+  border: 1px solid #0f0;
+  color: #0f0;
+  padding: 10px;
+  margin-top: 10px;
+  max-height: 150px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.log-box p {
+  margin: 0;
+}

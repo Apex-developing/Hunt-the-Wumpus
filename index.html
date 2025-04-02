@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunt the Wumpus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="main-menu" class="menu-screen">
+    <h1>HUNT THE WUMPUS</h1>
+    <div class="menu-buttons">
+      <input type="text" id="player-name" placeholder="Ваше ім’я / Your name" style="margin-bottom: 10px; font-family: monospace; padding: 6px" />
+      <button onclick="startGame()">🎮 <span data-i18n="start">Start</span></button>
+      <button onclick="showRules()">📜 <span data-i18n="rules">Rules</span></button>
+      <button onclick="showRecords()">🏆 <span data-i18n="records">Records</span></button>
+    </div>
+    <div class="language-select">
+      <label><input type="radio" name="lang" value="ua" checked> UA</label>
+      <label><input type="radio" name="lang" value="en"> EN</label>
+      <label><input type="radio" name="lang" value="de"> DE</label>
+    </div>
+  </div>
+
+  <div id="game-screen" class="hidden">
+    <pre id="map"></pre>
+    <div id="status"></div>
+    <div id="log-box" class="log-box"></div>
+    <div id="move-options"></div>
+    <div id="shoot-options"></div>
+    <button onclick="backToMenu()">🔙 <span data-i18n="menu">Menu</span></button>
+  </div>
+
+  <div id="rules-screen" class="hidden">
+    <h2 data-i18n="rules_title">Rules</h2>
+    <p id="rules-text">[RULES PLACEHOLDER]</p>
+    <button onclick="backToMenu()">🔙 <span data-i18n="menu">Menu</span></button>
+  </div>
+
+  <div id="records-screen" class="hidden">
+    <h2 data-i18n="records_title">Records</h2>
+    <ul id="record-list"></ul>
+    <button onclick="backToMenu()">🔙 <span data-i18n="menu">Menu</span></button>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <div class="modal">
+      <h2 id="end-title">Game Over</h2>
+      <p id="end-message"></p>
+      <button onclick="restartGame()">🔁 Почати знову</button>
+      <button onclick="backToMenu()">🔙 Меню</button>
+    </div>
+  </div>
+
+  <script src="lang.js"></script>
+  <script src="dungeon.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
