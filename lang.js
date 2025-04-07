@@ -1,1 +1,0 @@
-let currentLang = 'ua';

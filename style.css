@@ -1,77 +1,239 @@
-
 body {
-  background-color: black;
-  color: lime;
   font-family: 'Courier New', monospace;
+  max-width: 800px;
+  margin: 0 auto;
   padding: 20px;
-  text-shadow: 0 0 1px #0f0;
+  background-color: #111;
+  color: #eee;
 }
-h1, h2 {
-  color: #0f0;
+
+h1 {
+  color: #ffcc00;
   text-align: center;
-  margin-bottom: 16px;
-  text-shadow: 0 0 2px #0f0;
+  margin-bottom: 30px;
 }
-button {
-  background-color: black;
-  color: #0f0;
-  border: 2px solid #0f0;
-  padding: 8px 16px;
-  font-family: 'Courier New', monospace;
-  text-transform: uppercase;
-  margin: 5px;
+
+.game-container {
+  background-color: #222;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.start-screen {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.start-screen h2 {
+  color: #33ff33;
+  margin-bottom: 40px;
+}
+
+.start-screen p {
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.game-screen {
+  display: none;
+}
+
+.game-output {
+  background-color: #000;
+  color: #33ff33;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+.input-container {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.player-input {
+  flex-grow: 1;
+  padding: 10px;
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #666;
+  border-radius: 5px 0 0 5px;
+  font-size: 16px;
+  font-family: monospace;
+}
+
+.submit-btn {
+  background-color: #006600;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 0 5px 5px 0;
   cursor: pointer;
-  transition: background-color 0.2s;
+  font-weight: bold;
+  font-family: monospace;
 }
-button:hover {
-  background-color: #0f0;
-  color: black;
+
+.submit-btn:hover {
+  background-color: #008800;
 }
-input[type='text'] {
-  background-color: black;
-  color: #0f0;
-  border: 1px solid #0f0;
-  padding: 6px;
-  font-family: 'Courier New', monospace;
+
+.bottom-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
 }
-pre {
-  font-family: 'Courier New', monospace;
-  color: #0f0;
-  background: black;
-  padding: 10px;
-  line-height: 1.4;
-  white-space: pre;
-  border: 1px solid #0f0;
-  box-shadow: 0 0 5px #0f0;
-  max-height: 400px;
-  overflow-y: auto;
+
+.btn {
+  background-color: #444;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-right: 10px;
+  font-family: monospace;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 255, 0, 0.05),
-    rgba(0, 255, 0, 0.05) 1px,
-    transparent 1px,
-    transparent 2px
-  );
-  pointer-events: none;
-  z-index: 9999;
+
+.btn:hover {
+  background-color: #555;
 }
-.log-box {
-  background: black;
-  border: 1px solid #0f0;
-  color: #0f0;
-  padding: 10px;
-  margin-top: 10px;
-  max-height: 150px;
-  overflow-y: auto;
-  font-family: 'Courier New', monospace;
+
+.btn-large {
+  padding: 15px 30px;
+  font-size: 18px;
+  margin-bottom: 15px;
+  min-width: 200px;
+}
+
+.btn-green {
+  background-color: #006600;
+}
+
+.btn-green:hover {
+  background-color: #008800;
+}
+
+.btn-blue {
+  background-color: #006699;
+}
+
+.btn-blue:hover {
+  background-color: #0088cc;
+}
+
+.btn-orange {
+  background-color: #996600;
+}
+
+.btn-orange:hover {
+  background-color: #cc9900;
+}
+
+.btn-red {
+  background-color: #990000;
+}
+
+.btn-red:hover {
+  background-color: #cc0000;
+}
+
+.arcade-btn {
+  display: inline-block;
+  margin: 5px;
+  padding: 8px 15px;
+  background-color: #333;
+  color: #fff;
+  border: 2px solid #555;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: monospace;
   font-size: 14px;
-  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 5px #222;
+  transition: all 0.1s;
 }
-.log-box p {
-  margin: 0;
+
+.arcade-btn:hover {
+  background-color: #444;
+}
+
+.arcade-btn:active {
+  box-shadow: 0 2px #111;
+  transform: translateY(3px);
+}
+
+.arcade-btn-move {
+  background-color: #006699;
+  border-color: #0088cc;
+}
+
+.arcade-btn-move:hover {
+  background-color: #0077aa;
+}
+
+.arcade-btn-shoot {
+  background-color: #990000;
+  border-color: #cc0000;
+}
+
+.arcade-btn-shoot:hover {
+  background-color: #aa0000;
+}
+
+.arcade-btn-dir {
+  background-color: #444;
+  border-color: #666;
+  min-width: 40px;
+}
+
+.arcade-btn-dir:hover {
+  background-color: #555;
+}
+
+.arcade-btns-container {
+  margin: 10px 0;
+  text-align: center;
+}
+
+.arcade-dirs-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.help-container {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #333;
+  border-radius: 5px;
+  color: #fff;
+  font-family: monospace;
+}
+
+.help-container h3 {
+  color: #ffcc00;
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .bottom-controls {
+      flex-direction: column;
+  }
+  
+  .btn {
+      margin-bottom: 10px;
+      margin-right: 0;
+  }
 }
