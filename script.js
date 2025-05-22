@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const showInstructionsBtn = document.getElementById('showInstructionsBtn');
     const backToMenuBtn = document.getElementById('backToMenuBtn');
     const backToStartBtn = document.getElementById('backToStartBtn');
+    const newGameBtnGameScreen = document.getElementById('newGameBtnGameScreen'); // Нова кнопка
     // const tunnelsBtn = document.getElementById('tunnelsBtn'); // Кнопку видалено з HTML
     
     // Елементи гри
@@ -135,6 +136,15 @@ document.addEventListener('DOMContentLoaded', function() {
         if (mainTitle) {
           mainTitle.classList.remove('hidden-during-game');
         }
+        // Тут не потрібно скидати гру, оскільки ми просто повертаємось в меню
+    });
+
+    // Обробник для кнопки "Нова гра" на ігровому екрані
+    newGameBtnGameScreen.addEventListener('click', function() {
+        // Просто запускаємо ініціалізацію нової гри
+        // Екран гри вже активний, заголовок вже прихований
+        // Потрібно переконатися, що initGame коректно скидає всі стани
+        initGame();
     });
     
     // Обробник для кнопки "Тунелі" видалено, оскільки кнопка видалена.
