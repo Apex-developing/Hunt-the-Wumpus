@@ -2,7 +2,7 @@ body {
   font-family: 'Courier New', monospace;
   max-width: 800px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0; /* Тимчасово приберемо padding з body, щоб перевірити вплив */
   background-color: #111;
   color: #eee;
 }
@@ -10,7 +10,12 @@ body {
 h1 {
   color: #ffcc00;
   text-align: center;
-  margin-bottom: 30px;
+  margin-top: 20px; /* Додамо відступ зверху, якщо padding body 0 */
+  margin-bottom: 20px; /* Зменшимо нижній відступ */
+}
+
+.hidden-during-game {
+  display: none !important; /* !important для гарантії, якщо є інші стилі */
 }
 
 .game-container {
@@ -19,12 +24,10 @@ h1 {
   padding: 20px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
 }
-
 .start-screen {
   text-align: center;
   padding: 40px 20px;
 }
-
 .start-screen h2 {
   color: #33ff33;
   margin-bottom: 40px;
@@ -36,23 +39,48 @@ h1 {
 }
 
 .game-screen {
-  display: none;
+  display: none; /* Початково прихований */
+  flex-direction: column; /* Вертикальне розташування мапи та логу */
+  width: 100%; /* Займає всю доступну ширину батьківського елемента */
+  /* Тимчасово встановимо фіксовану висоту для тестування, 
+     або більш простий розрахунок. 100vh може бути проблематичним 
+     в деяких контекстах без box-sizing: border-box на html, body */
+  height: 600px; /* Тимчасово фіксована висота для тестування */
+  /* Можна додати max-height, якщо потрібно, наприклад: max-height: 700px; */
+}
+
+.map-container {
+  flex: 1; /* Тепер займає 1/2 доступного простору */
+  background-color: #001a00; /* Темно-зелений фон для карти, можна змінити */
+  border-bottom: 2px solid #33ff33; /* Лінія розділення */
+  padding: 5px;
+  box-sizing: border-box;
+  overflow: hidden; /* Щоб SVG не виходив за межі */
+  position: relative; /* Для можливого абсолютного позиціонування всередині */
+  width: 100%; /* Забезпечуємо повну ширину */
 }
 
 .game-output {
+  flex: 1; /* Тепер займає 1/2 доступного простору */
   background-color: #000;
   color: #33ff33;
   padding: 15px;
   border-radius: 5px;
   margin-bottom: 20px;
-  min-height: 300px;
-  max-height: 500px;
+  /* min-height та max-height можуть бути непотрібні при використанні flex */
+  /* min-height: 200px; */ /* Мінімальна висота для логу */
   overflow-y: auto;
-  font-family: monospace;
-  font-size: 16px;
+  font-family: 'Courier New', Courier, monospace; /* Узгоджено з body */
+  font-size: 1em; /* Відносний розмір шрифту */
   line-height: 1.5;
   white-space: pre-wrap;
   position: relative;
+  box-sizing: border-box;
+  width: 100%; /* Забезпечуємо повну ширину */
+  /* Забезпечуємо, щоб лог займав доступний простір, але не більше */
+  /* Якщо .game-screen має фіксовану висоту, ці властивості можуть бути більш актуальними */
+  /* height: 100%; */ /* Розтягнути на доступну висоту в flex-контейнері */
+
 }
 
 .input-container {
@@ -88,8 +116,9 @@ h1 {
 
 .bottom-controls {
   display: flex;
-  justify-content: space-between;
-  margin-top: 20px;
+  justify-content: space-between; /* Pushes items to ends, keeps button on right */
+  margin-top: 10px; /* Зменшено відступ зверху */
+  align-items: center; /* Added from later definition */
 }
 
 .btn {
@@ -147,60 +176,6 @@ h1 {
   background-color: #cc0000;
 }
 
-.arcade-btn {
-  display: inline-block;
-  margin: 5px;
-  padding: 8px 15px;
-  background-color: #333;
-  color: #fff;
-  border: 2px solid #555;
-  border-radius: 5px;
-  cursor: pointer;
-  font-family: monospace;
-  font-size: 14px;
-  text-align: center;
-  text-decoration: none;
-  box-shadow: 0 5px #222;
-  transition: all 0.1s;
-}
-
-.arcade-btn:hover {
-  background-color: #444;
-}
-
-.arcade-btn:active {
-  box-shadow: 0 2px #111;
-  transform: translateY(3px);
-}
-
-.arcade-btn-move {
-  background-color: #006699;
-  border-color: #0088cc;
-}
-
-.arcade-btn-move:hover {
-  background-color: #0077aa;
-}
-
-.arcade-btn-shoot {
-  background-color: #990000;
-  border-color: #cc0000;
-}
-
-.arcade-btn-shoot:hover {
-  background-color: #aa0000;
-}
-
-.arcade-btn-dir {
-  background-color: #444;
-  border-color: #666;
-  min-width: 40px;
-}
-
-.arcade-btn-dir:hover {
-  background-color: #555;
-}
-
 .arcade-btns-container {
   margin: 10px 0;
   text-align: center;
@@ -236,4 +211,81 @@ h1 {
       margin-bottom: 10px;
       margin-right: 0;
   }
+}
+
+/* In-log action and direction buttons */
+.arcade-btn {
+display: inline-block; /* Or 'block' if each button should be on a new line */
+padding: 3px 8px;
+margin: 5px 3px;
+border: 1px solid #00dd00; /* Green border */
+color: #00cc00; /* Green text */
+background-color: #000; /* Black background to match terminal */
+text-decoration: none;
+border-radius: 3px;
+font-family: 'Courier New', Courier, monospace; /* Match terminal font */
+cursor: pointer;
+font-size: 0.9em; /* Slightly smaller to fit well in log */
+}
+
+.arcade-btn:hover,
+.arcade-btn:focus {
+background-color: #003300; /* Darker green background on hover/focus */
+color: #00ff00; /* Brighter green text on hover/focus */
+outline: none;
+}
+
+/* Container for these buttons if needed for layout */
+.arcade-btns-container,
+.arcade-dirs-container {
+margin-top: 5px;
+margin-bottom: 5px;
+}
+
+.arrow-counter-display {
+color: #ccc; /* Light gray text, or match other bottom bar text */
+font-family: 'Courier New', Courier, monospace;
+font-size: 1em; /* Adjust as needed */
+padding: 5px 10px;
+}
+
+#arrowIcon {
+margin-right: 5px; /* Space between icon and text */
+}
+
+/* Map SVG Styles */
+#wumpusMap .cave {
+    stroke-width: 1.5; /* Трохи товщий контур печери */
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+#wumpusMap .cave-unexplored {
+    fill: #404040; /* Темно-сірий для нерозвіданих */
+    stroke: #666666; /* Ще темніший сірий для контуру */
+}
+
+#wumpusMap .cave-explored {
+    fill: #cccccc; /* Світло-сірий (майже білий) для розвіданих */
+    stroke: #ffffff; /* Білий контур */
+}
+
+#wumpusMap .player-marker {
+    fill: #000000; /* Чорна точка для гравця */
+    stroke: #33ff33; /* Зелений контур для видимості на темних печерах, якщо такі будуть */
+    stroke-width: 1;
+}
+
+#wumpusMap .connection-line {
+    stroke-width: 1.5; /* Товщина ліній з'єднань */
+    transition: stroke 0.3s ease;
+}
+
+#wumpusMap .cave-label-unexplored {
+    fill: #FFFFFF; /* Білі номери для нерозвіданих печер */
+    pointer-events: none; /* Щоб текст не заважав клікам по колу, якщо вони будуть */
+}
+
+#wumpusMap .cave-label-explored {
+    fill: #333333; /* Темно-сірі номери для розвіданих печер */
+    pointer-events: none;
 }

@@ -40,20 +40,26 @@
         
         <!-- Екран гри (початково прихований) -->
         <div class="game-screen" id="gameScreen">
-            <div class="game-output" id="gameOutput"></div>
+            <div class="map-container" id="mapContainer">
+                <svg id="wumpusMap" width="100%" height="100%"></svg>
+            </div>
+            <div class="game-output" id="gameOutput">
+                <!-- Ігровий лог буде тут -->
+            </div>
             
-            <div class="input-container">
+            <div class="input-container" style="display: none;"> <!-- Приховуємо цей блок -->
                 <input type="text" class="player-input" id="playerInput" placeholder="Введіть команду..." autofocus>
                 <button class="submit-btn" id="submitBtn">OK</button>
             </div>
             
             <div class="bottom-controls">
-                <button class="btn btn-blue" id="tunnelsBtn">Тунелі (Д)</button>
+                <div class="arrow-counter-display"><span id="arrowIcon">🏹</span> <span id="arrowCounterText">Стріли: 5/5</span></div>
                 <button class="btn btn-red" id="backToStartBtn">Головне меню</button>
             </div>
         </div>
     </div>
     
+    <script src="map.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

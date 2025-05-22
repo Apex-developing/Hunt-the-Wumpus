@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
   // Елементи меню
+  const mainTitle = document.querySelector('h1'); // Головний заголовок сторінки
   const startScreen = document.getElementById('startScreen');
   const instructionsContainer = document.getElementById('instructionsContainer');
   const gameScreen = document.getElementById('gameScreen');
@@ -7,12 +8,14 @@ document.addEventListener('DOMContentLoaded', function() {
   const showInstructionsBtn = document.getElementById('showInstructionsBtn');
   const backToMenuBtn = document.getElementById('backToMenuBtn');
   const backToStartBtn = document.getElementById('backToStartBtn');
-  const tunnelsBtn = document.getElementById('tunnelsBtn');
+  // const tunnelsBtn = document.getElementById('tunnelsBtn'); // Кнопку видалено з HTML
   
   // Елементи гри
   const gameOutput = document.getElementById('gameOutput');
   const playerInput = document.getElementById('playerInput');
   const submitBtn = document.getElementById('submitBtn');
+  const svgMapElement = document.getElementById('wumpusMap');
+  const arrowCounterTextElement = document.getElementById('arrowCounterText');
   
   // Глобальні змінні гри
   let caves = [];
@@ -23,17 +26,56 @@ document.addEventListener('DOMContentLoaded', function() {
   let bats = [];
   let arrowsLeft;
   let gameOver = false;
-  let currentMode = null; // 'move' або 'shoot'
+  let currentMode = null; // 'move', 'shoot', or null
+  let exploredCaves = new Set();
+  
   let gameBlocks = []; // Блоки логу гри
   let currentBlock = []; // Поточний блок дій
   let arcadeBtnsContainer = null; // Контейнер для аркадних кнопок
   let arcadeDirsContainer = null; // Контейнер для кнопок напрямків
   
+  // Координати печер для карти (приклад, потребує налаштування для гарного вигляду)
+  // Розташовуємо їх у кілька "шарів" для візуалізації додекаедра
+  // Ці координати відносні до viewBox SVG
+  const caveRadius = 12; // Радіус кола печери
+  const playerRadius = 5; // Радіус маркера гравця
+
+  const caveCoordinates = [
+    // Внутрішнє кільце (5 печер)
+    { id: 1,  x: 150, y: 100 }, { id: 2,  x: 200, y: 70  }, { id: 3,  x: 220, y: 120 }, { id: 4,  x: 180, y: 150 }, { id: 5,  x: 120, y: 130 },
+    // Середнє кільце (10 печер)
+    { id: 6,  x: 150, y: 40  }, { id: 7,  x: 240, y: 50  }, { id: 8,  x: 270, y: 100 }, { id: 9,  x: 250, y: 160 }, { id: 10, x: 200, y: 200 },
+    { id: 11, x: 100, y: 180 }, { id: 12, x: 70,  y: 120 }, { id: 13, x: 90,  y: 60  }, { id: 14, x: 100, y: 20  }, { id: 15, x: 250, y: 20  },
+    // Зовнішнє кільце (5 печер) - може перекриватися, потребує коригування
+    { id: 16, x: 150, y: 10  }, { id: 17, x: 290, y: 70  }, { id: 18, x: 280, y: 180 }, { id: 19, x: 100, y: 220 }, { id: 20, x: 50,  y: 80  }
+  ];
+  // Важливо: `connections` використовує індексацію з 0 (печера 1 -> connections[0])
+  // `caveCoordinates` тут має id для зручності, але при використанні будемо шукати по id.
+
+  function getCaveCoords(caveNumber) {
+    return caveCoordinates.find(c => c.id === caveNumber);
+  }
+
+  // Налаштування SVG viewBox для адаптивності
+  function setupMapViewBox() {
+    if (svgMapElement) {
+        // Визначаємо межі на основі координат або задаємо фіксовані
+        // Для прикладу, візьмемо трохи ширше за максимальні координати
+        const minX = 0, minY = 0, width = 320, height = 240; // Ці значення треба підібрати
+        svgMapElement.setAttribute('viewBox', `${minX} ${minY} ${width} ${height}`);
+        svgMapElement.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    }
+  }
+
   // Обробники подій для навігації між екранами
   startGameBtn.addEventListener('click', function() {
       startScreen.style.display = 'none';
       instructionsContainer.style.display = 'none';
-      gameScreen.style.display = 'block';
+      gameScreen.style.display = 'flex'; // Змінено на flex для мапи
+      if (mainTitle) {
+          mainTitle.classList.add('hidden-during-game');
+      }
+      setupMapViewBox(); // Налаштовуємо viewBox при старті гри
       initGame();
   });
   
@@ -41,60 +83,53 @@ document.addEventListener('DOMContentLoaded', function() {
       startScreen.style.display = 'none';
       instructionsContainer.style.display = 'block';
       gameScreen.style.display = 'none';
+      if (mainTitle) {
+        mainTitle.classList.remove('hidden-during-game'); // Показуємо заголовок
+      }
   });
   
   backToMenuBtn.addEventListener('click', function() {
       startScreen.style.display = 'block';
       instructionsContainer.style.display = 'none';
       gameScreen.style.display = 'none';
+      if (mainTitle) {
+        mainTitle.classList.remove('hidden-during-game');
+      }
   });
   
   backToStartBtn.addEventListener('click', function() {
       startScreen.style.display = 'block';
       instructionsContainer.style.display = 'none';
       gameScreen.style.display = 'none';
+      if (mainTitle) {
+        mainTitle.classList.remove('hidden-during-game');
+      }
   });
   
-  tunnelsBtn.addEventListener('click', function() {
-      if (gameOver) {
-          addActionToCurrentBlock("Гра закінчена. Почніть нову гру.");
-          updateGameDisplay();
-          return;
+  // Обробник для кнопки "Тунелі" видалено, оскільки кнопка видалена.
+  // Функціонал доступний через команду 'Д' в полі вводу.
+  
+  // Функція для оновлення лічильника стріл
+  function updateArrowCounterDisplay() {
+      if (arrowCounterTextElement) {
+          // Іконку 🏹 ми задали прямо в HTML, тому тут тільки текст
+          arrowCounterTextElement.textContent = `Стріли: ${arrowsLeft}/5`;
       }
-      
-      addActionToCurrentBlock("> Д");
-      addActionToCurrentBlock(`Доступні тунелі ведуть до печер: ${connections[playerPosition - 1].join(", ")}.`);
-      updateGameDisplay();
-  });
+  }
   
   // Ініціалізація гри
   function initGame() {
-      // Створюємо 20 печер
-      caves = Array.from({ length: 20 }, (_, i) => i + 1);
+      // Ініціалізація стріл на початку, щоб лічильник оновився
+      arrowsLeft = 5;
+      updateArrowCounterDisplay();
+
+      const numberOfCavesToGenerate = 20;
+      // Створюємо масив номерів печер. Це може бути корисним, якщо якась логіка
+      // (наприклад, випадковий вибір) залежить від цього масиву.
+      caves = Array.from({ length: numberOfCavesToGenerate }, (_, i) => i + 1);
       
-      // Створюємо з'єднання між печерами (додекаедр)
-      connections = [
-          [2, 5, 8],    // Печера 1 з'єднана з 2, 5, 8
-          [1, 3, 10],   // Печера 2 з'єднана з 1, 3, 10
-          [2, 4, 12],   // і т.д.
-          [3, 5, 14],
-          [1, 4, 6],
-          [5, 7, 15],
-          [6, 8, 17],
-          [1, 7, 9],
-          [8, 10, 18],
-          [2, 9, 11],
-          [10, 12, 19],
-          [3, 11, 13],
-          [12, 14, 20],
-          [4, 13, 15],
-          [6, 14, 16],
-          [15, 17, 20],
-          [7, 16, 18],
-          [9, 17, 19],
-          [11, 18, 20],
-          [13, 16, 19]
-      ];
+      // Генеруємо структуру з'єднань печер
+      connections = generateCaveSystem(numberOfCavesToGenerate, 3); // 20 печер, прагнути до 3 з'єднань
       
       // Розміщення гравця
       playerPosition = getRandomNumber(1, 20);
@@ -123,11 +158,9 @@ document.addEventListener('DOMContentLoaded', function() {
           }
       }
       
-      // Ініціалізація стріл
-      arrowsLeft = 5;
-      
       // Скидання стану гри
       gameOver = false;
+      exploredCaves.clear();
       currentMode = null;
       gameBlocks = [];
       
@@ -139,32 +172,30 @@ document.addEventListener('DOMContentLoaded', function() {
       ];
       
       // Видаляємо попередні аркадні кнопки, якщо вони є
-      clearArcadeButtons();
+      clearDynamicButtons(); // Перейменовано для ясності
+      exploredCaves.add(playerPosition); // Початкова печера розвідана
       
       // Додаємо інформацію про поточний стан
       addStatusToCurrentBlock();
       
       // Додаємо блок до логу
       gameBlocks.push(currentBlock.join("\n"));
-      
       // Оновлення інтерфейсу
       updateGameDisplay();
-      
-      // Додаємо аркадні кнопки дій
-      addActionButtons();
+      drawMap(); // Малюємо карту
   }
   
   // Очищення аркадних кнопок
-  function clearArcadeButtons() {
-      if (arcadeBtnsContainer) {
+  function clearDynamicButtons() { // Перейменовано для відповідності викликам та покращено
+      if (arcadeBtnsContainer && arcadeBtnsContainer.parentNode) {
           arcadeBtnsContainer.remove();
-          arcadeBtnsContainer = null;
       }
+      arcadeBtnsContainer = null; // Завжди скидаємо змінну
       
-      if (arcadeDirsContainer) {
+      if (arcadeDirsContainer && arcadeDirsContainer.parentNode) {
           arcadeDirsContainer.remove();
-          arcadeDirsContainer = null;
       }
+      arcadeDirsContainer = null; // Завжди скидаємо змінну
   }
   
   // Додавання аркадних кнопок дій
@@ -196,7 +227,7 @@ document.addEventListener('DOMContentLoaded', function() {
           addActionToCurrentBlock("Ви вибрали рух.");
           currentMode = 'move';
           updateActionPrompt();
-          addDirectionButtons();
+          // addDirectionButtons(); // Видалено, updateGameDisplay це зробить
           updateGameDisplay();
       });
       
@@ -223,7 +254,7 @@ document.addEventListener('DOMContentLoaded', function() {
           addActionToCurrentBlock("Ви вибрали стрільбу.");
           currentMode = 'shoot';
           updateActionPrompt();
-          addDirectionButtons();
+          // addDirectionButtons(); // Видалено, updateGameDisplay це зробить
           updateGameDisplay();
       });
       
@@ -235,9 +266,10 @@ document.addEventListener('DOMContentLoaded', function() {
   // Додавання кнопок вибору напрямку
   function addDirectionButtons() {
       // Видаляємо попередні кнопки напрямків, якщо вони є
-      if (arcadeDirsContainer) {
+      if (arcadeDirsContainer && arcadeDirsContainer.parentNode) {
           arcadeDirsContainer.remove();
       }
+      arcadeDirsContainer = null; // Скидаємо змінну
       
       // Створюємо контейнер для кнопок напрямків
       arcadeDirsContainer = document.createElement('div');
@@ -341,11 +373,7 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Оновлення відображення гри
   function updateGameDisplay() {
-      // Очищаємо попередні аркадні кнопки напрямків
-      if (arcadeDirsContainer) {
-          arcadeDirsContainer.remove();
-          arcadeDirsContainer = null;
-      }
+      clearDynamicButtons(); // Очищаємо всі динамічні кнопки перед перемальовуванням
       
       // Об'єднуємо всі блоки з розділенням порожніми рядками
       const output = gameBlocks.join("\n\n");
@@ -353,19 +381,21 @@ document.addEventListener('DOMContentLoaded', function() {
       // Оновлення тексту в інтерфейсі
       gameOutput.textContent = output;
       
-      // Прокрутка до кінця
-      gameOutput.scrollTop = gameOutput.scrollHeight;
-      
-      // Додаємо кнопки дій
-      addActionButtons();
-      
-      // Додаємо кнопки напрямків, якщо потрібно
-      if (currentMode === 'move' || currentMode === 'shoot') {
+      // Додаємо кнопки дій (Рух/Стрільба), якщо гра не закінчена і режим не вибраний
+      if (!gameOver && currentMode === null) {
+          addActionButtons();
+      } else if (!gameOver && (currentMode === 'move' || currentMode === 'shoot')) {
+          // Додаємо кнопки напрямків, якщо гра не закінчена і режим вибраний
           addDirectionButtons();
       }
       
-      // Фокусування на полі введення
-      playerInput.focus();
+      // Прокрутка до кінця ПІСЛЯ додавання всього вмісту (тексту та кнопок)
+      gameOutput.scrollTop = gameOutput.scrollHeight;
+      
+      // Фокусування на полі введення більше не потрібне, оскільки поле приховане
+      // if (playerInput && playerInput.offsetParent !== null) { // Перевірка чи елемент видимий
+      //    playerInput.focus();
+      // }
   }
   
   // Перевірка, чи щось знаходиться поруч
@@ -421,6 +451,7 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // Перевірка на небезпеки
       const hazardResult = checkHazards();
+      exploredCaves.add(playerPosition); // Позначаємо нову печеру як розвідану
       
       if (!hazardResult) {
           // Скидаємо режим тільки якщо не було фатальної небезпеки
@@ -432,14 +463,15 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // Оновлюємо інтерфейс
       updateGameDisplay();
+      drawMap(); // Оновлюємо карту
   }
   
   // Перевірка на небезпеки в поточній печері
   function checkHazards() {
       // Перевірка на зіткнення з Вампусом
       if (playerPosition === wumpusPosition) {
-          addActionToCurrentBlock("О ні! Ви потрапили в печеру Вампуса!");
-          addActionToCurrentBlock("Вампус з'їв вас. Гра закінчена.");
+          addActionToCurrentBlock("З темряви печери на вас вистрибує величезний, смердючий ВАМПУС!");
+          addActionToCurrentBlock("Його гострі ікла впиваються у вашу плоть... Яка прикрість, ваша пригода закінчилася трагічно. RIP.");
           gameOver = true;
           updateActionPrompt();
           return true;
@@ -447,7 +479,8 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // Перевірка на падіння в прірву
       if (pits.includes(playerPosition)) {
-          addActionToCurrentBlock("ААААА! Ви впали в прірву. Гра закінчена.");
+          addActionToCurrentBlock("Під ногами раптом зникає опора... ААААА! Ви летите у бездонну прірву!");
+          addActionToCurrentBlock("Тепер ваші кістки будуть лежати тут наступні століття разом з іншими невдахами-пригодниками... Гра закінчена.");
           gameOver = true;
           updateActionPrompt();
           return true;
@@ -455,8 +488,9 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // Перевірка на зустріч з кажанами
       if (bats.includes(playerPosition)) {
-          addActionToCurrentBlock("Ой! Вас схопили кажани-велетні!");
-          
+          addActionToCurrentBlock("ШШШШ! З темряви налітає зграя гігантських кажанів!");
+          addActionToCurrentBlock("Вони хапають вас своїми кігтистими лапами...");
+
           // Переміщення гравця у випадкову печеру
           const oldPosition = playerPosition;
           do {
@@ -465,7 +499,7 @@ document.addEventListener('DOMContentLoaded', function() {
           
           addActionToCurrentBlock(`Вони перенесли вас до печери ${playerPosition}.`);
           
-          // Створюємо новий блок для нового стану
+          // Створюємо новий блок для нового стану після переміщення кажанами
           createNewBlock();
           
           // Рекурсивна перевірка нової печери
@@ -496,6 +530,7 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // Зменшуємо кількість стріл
       arrowsLeft--;
+      updateArrowCounterDisplay(); // Оновлюємо лічильник стріл
       
       // Перевіряємо влучення
       if (caveNumber === wumpusPosition) {
@@ -513,7 +548,8 @@ document.addEventListener('DOMContentLoaded', function() {
               
               // Перевірка, чи Вампус переміщується до гравця
               if (wumpusPosition === playerPosition) {
-                  addActionToCurrentBlock("О НІ! Розбуджений Вампус прийшов у вашу печеру і з'їв вас! Гра закінчена.");
+                  addActionToCurrentBlock("Раптом з одного з тунелів доноситься розлючене ричання... Це ВАМПУС!");
+                  addActionToCurrentBlock("Він увірвався у вашу печеру і не залишив вам жодного шансу. Ваша пригода закінчилася. Гра закінчена.");
                   gameOver = true;
               }
           }
@@ -538,10 +574,13 @@ document.addEventListener('DOMContentLoaded', function() {
       
       // Оновлюємо інтерфейс
       updateGameDisplay();
+      drawMap(); // Оновлюємо карту, якщо гравець ще живий
   }
   
   // Обробка введеного тексту
   function handleInput(input) {
+      // Ця функція тепер майже не використовується, оскільки ввід тексту прибрано.
+      // Залишаємо її на випадок, якщо в майбутньому текстовий ввід повернеться для якихось команд.
       input = input.trim().toUpperCase();
       
       // Якщо гра закінчена, повідомляємо про це
@@ -561,10 +600,12 @@ document.addEventListener('DOMContentLoaded', function() {
       }
       
       // Обробка команд
+      // Ці команди тепер не будуть викликатися через текстовий ввід.
+      // Їх функціонал або дублюється кнопками, або доступний з меню.
       if (input === 'Р' || input === 'P' || input === 'R') {
           addActionToCurrentBlock("Ви вибрали рух.");
           currentMode = 'move';
-          updateActionPrompt();
+          // updateActionPrompt(); // updateGameDisplay зробить це через addStatusToCurrentBlock в новому блоці або оновленому
           updateGameDisplay();
       } else if (input === 'С' || input === 'C' || input === 'S') {
           if (arrowsLeft <= 0) {
@@ -572,8 +613,8 @@ document.addEventListener('DOMContentLoaded', function() {
           } else {
               addActionToCurrentBlock("Ви вибрали стрільбу.");
               currentMode = 'shoot';
-              updateActionPrompt();
           }
+          updateActionPrompt();
           updateGameDisplay();
       } else if (input === 'Д' || input === 'D') {
           addActionToCurrentBlock(`Доступні тунелі ведуть до печер: ${connections[playerPosition - 1].join(", ")}.`);
@@ -604,33 +645,119 @@ document.addEventListener('DOMContentLoaded', function() {
       }
   }
   
-  // Обробник підтвердження вводу
-  function processInput() {
-      const input = playerInput.value.trim();
-      
-      if (input === '') {
-          return;
-      }
-      
-      // Додаємо ввід до логу
-      addActionToCurrentBlock(`> ${input}`);
-      
-      // Обробляємо ввід
-      handleInput(input);
-      
-      // Очищаємо поле вводу
-      playerInput.value = '';
-  }
+  // Обробник підтвердження вводу та клавіші Enter більше не потрібні,
+  // оскільки текстове поле вводу та кнопка "OK" приховані.
   
-  // Обробник підтвердження вибору
-  submitBtn.addEventListener('click', function() {
-      processInput();
-  });
+  // function processInput() {
+  //     const input = playerInput.value.trim();
+      
+  //     if (input === '') {
+  //         return;
+  //     }
+      
+  //     // Додаємо ввід до логу
+  //     addActionToCurrentBlock(`> ${input}`);
+      
+  //     // Обробляємо ввід
+  //     handleInput(input);
+      
+  //     // Очищаємо поле вводу
+  //     playerInput.value = '';
+  // }
   
-  // Обробник клавіші Enter
-  playerInput.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
-          processInput();
-      }
-  });
+  // if (submitBtn) { // Перевіряємо, чи існує кнопка, перш ніж додавати обробник
+  //     submitBtn.addEventListener('click', function() {
+  //         processInput();
+  //     });
+  // }
+  
+  // if (playerInput) { // Перевіряємо, чи існує поле вводу
+  //     playerInput.addEventListener('keypress', function(e) {
+  //         if (e.key === 'Enter') {
+  //             processInput();
+  //         }
+  //     });
+  // }
+
+  function drawMap() {
+    if (!svgMapElement) return;
+    svgMapElement.innerHTML = ''; // Очищуємо попередню карту
+
+    // Малюємо з'єднання (тунелі)
+    connections.forEach((connectedCaves, index) => {
+        const cave1Num = index + 1;
+        const coords1 = getCaveCoords(cave1Num);
+        if (!coords1) return;
+
+        connectedCaves.forEach(cave2Num => {
+            // Малюємо кожне з'єднання тільки один раз (наприклад, коли cave1Num < cave2Num)
+            if (cave1Num < cave2Num) {
+                const coords2 = getCaveCoords(cave2Num);
+                if (!coords2) return;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', coords1.x);
+                line.setAttribute('y1', coords1.y);
+                line.setAttribute('x2', coords2.x);
+                line.setAttribute('y2', coords2.y);
+                line.classList.add('connection-line');
+
+                // Лінії між розвіданими печерами білі, лінії до нерозвіданих печер сірі
+                if (exploredCaves.has(cave1Num) && exploredCaves.has(cave2Num)) {
+                    line.style.stroke = '#FFF'; // Біла лінія
+                } else if (exploredCaves.has(cave1Num) || exploredCaves.has(cave2Num)) {
+                    line.style.stroke = '#AAA'; // Світло-сіра до/від розвіданої
+                } else {
+                    line.style.stroke = '#666'; // Темно-сіра між нерозвіданими
+                }
+                svgMapElement.appendChild(line);
+            }
+        });
+    });
+
+    // Малюємо печери та гравця
+    caveCoordinates.forEach(coords => {
+        const cave = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        cave.setAttribute('cx', coords.x);
+        cave.setAttribute('cy', coords.y);
+        cave.setAttribute('r', caveRadius);
+        cave.classList.add('cave');
+
+        if (exploredCaves.has(coords.id)) {
+            cave.classList.add('cave-explored');
+        } else {
+            cave.classList.add('cave-unexplored');
+        }
+        svgMapElement.appendChild(cave);
+
+        // Малюємо гравця
+        if (coords.id === playerPosition && exploredCaves.has(coords.id)) {
+            const playerMarker = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            playerMarker.setAttribute('cx', coords.x);
+            playerMarker.setAttribute('cy', coords.y);
+            playerMarker.setAttribute('r', playerRadius);
+            playerMarker.classList.add('player-marker');
+            svgMapElement.appendChild(playerMarker);
+        }
+        // Додаємо номери печер, якщо це не печера гравця (і вона розвідана)
+        // або якщо печера не розвідана (тоді номер завжди показуємо, якщо там не гравець)
+        else if (coords.id !== playerPosition || !exploredCaves.has(coords.id)) { 
+            const caveLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            caveLabel.setAttribute('x', coords.x);
+            caveLabel.setAttribute('y', coords.y);
+            caveLabel.setAttribute('dy', caveRadius / 3); // Невеликий зсув вниз для центрування
+            caveLabel.setAttribute('text-anchor', 'middle'); // Горизонтальне центрування
+            caveLabel.setAttribute('font-size', caveRadius * 0.8); // Розмір шрифту відносно радіуса
+            caveLabel.setAttribute('font-family', 'Arial, sans-serif'); // Простий шрифт
+            caveLabel.textContent = coords.id;
+
+            if (exploredCaves.has(coords.id)) {
+                caveLabel.classList.add('cave-label-explored');
+            } else {
+                caveLabel.classList.add('cave-label-unexplored');
+            }
+            svgMapElement.appendChild(caveLabel);
+        }
+    });
+}
 });
