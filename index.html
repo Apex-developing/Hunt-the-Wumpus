@@ -1,41 +1,41 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Полювання на Вампуса</title>
+    <title>Hunt the Wumpus</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Полювання на Вампуса</h1>
+    <h1>Hunt the Wumpus</h1>
     
     <div class="game-container">
         <!-- Початковий екран -->
         <div class="start-screen" id="startScreen">
-            <h2>Ласкаво просимо до гри "Полювання на Вампуса"!</h2>
-            <p>Ви відважний мисливець, який опинився в таємничій системі печер. Десь там ховається страшний Вампус, якого вам потрібно знайти та вбити. Але стережіться - у печерах є прірви, в які можна впасти, та кажани-велетні, які можуть перенести вас у невідоме місце.</p>
-            <button class="btn btn-large btn-green" id="startGameBtn">Почати гру</button>
-            <button class="btn btn-large btn-orange" id="showInstructionsBtn">Інструкції</button>
+            <h2>Welcome to "Hunt the Wumpus"!</h2>
+            <p>You are a brave hunter who has entered a mysterious cave system. Somewhere within it hides the terrifying Wumpus, which you must find and defeat. But be careful — the caves contain pits you can fall into and giant bats that can carry you to unknown places.</p>
+            <button class="btn btn-large btn-green" id="startGameBtn">Start Game</button>
+            <button class="btn btn-large btn-orange" id="showInstructionsBtn">Instructions</button>
         </div>
         
         <!-- Інструкції (початково приховані) -->
         <div class="help-container" id="instructionsContainer" style="display: none;">
-            <h3>Інструкції:</h3>
-            <p><strong>Мета гри:</strong> Знайти та вбити Вампуса, уникаючи прірв та кажанів-велетнів.</p>
-            <p><strong>Дії:</strong></p>
+            <h3>Instructions:</h3>
+            <p><strong>Objective:</strong> Find and kill the Wumpus while avoiding pits and giant bats.</p>
+            <p><strong>Actions:</strong></p>
             <ul>
-                <li>Виберіть "Рухатись", а потім вкажіть номер печери, щоб перейти в неї</li>
-                <li>Виберіть "Стріляти", а потім вкажіть номер печери, щоб випустити туди стрілу</li>
-                <li>Команда "Тунелі" показує доступні тунелі з поточної печери</li>
+                <li>Select "Move", then choose a cave number to move into it</li>
+                <li>Select "Shoot", then choose a cave number to fire an arrow into</li>
+                <li>The "Tunnels" command shows available tunnels from your current cave</li>
             </ul>
-            <p><strong>Небезпеки:</strong></p>
+            <p><strong>Dangers:</strong></p>
             <ul>
-                <li><strong>Вампус:</strong> Якщо ви входите в печеру з Вампусом, він вас з'їсть! Але ви можете відчути його сморід у сусідніх печерах.</li>
-                <li><strong>Прірви:</strong> Якщо ви входите в печеру з прірвою, ви падаєте і гинете. Але ви можете відчути протяг у сусідніх печерах.</li>
-                <li><strong>Кажани-велетні:</strong> Якщо ви входите в печеру з кажанами, вони переносять вас у випадкову печеру. Ви можете чути їх писк у сусідніх печерах.</li>
+                <li><strong>Wumpus:</strong> If you enter a cave with the Wumpus, it will eat you! But you can smell it in nearby caves.</li>
+                <li><strong>Pits:</strong> If you enter a cave with a pit, you fall and die. But you can feel a draft in nearby caves.</li>
+                <li><strong>Giant bats:</strong> If you enter a cave with bats, they carry you to a random cave. You can hear their squeaks in nearby caves.</li>
             </ul>
-            <p>У вас є 5 стріл. Якщо вони закінчаться, ви програєте.</p>
-            <button class="btn btn-blue" id="backToMenuBtn">Назад до меню</button>
+            <p>You have 5 arrows. If you run out, you lose.</p>
+            <button class="btn btn-blue" id="backToMenuBtn">Back to Menu</button>
         </div>
         
         <!-- Екран гри (початково прихований) -->
@@ -48,18 +48,22 @@
             </div>
             
             <div class="input-container" style="display: none;"> <!-- Приховуємо цей блок -->
-                <input type="text" class="player-input" id="playerInput" placeholder="Введіть команду..." autofocus>
+                <input type="text" class="player-input" id="playerInput" placeholder="Enter command..." autofocus>
                 <button class="submit-btn" id="submitBtn">OK</button>
             </div>
             
             <div class="bottom-controls">
-                <div class="arrow-counter-display"><span id="arrowIcon">🏹</span> <span id="arrowCounterText">Стріли: 5/5</span></div>
+                <div class="arrow-counter-display"><span id="arrowIcon">🏹</span> <span id="arrowCounterText">Arrows: 5/5</span></div>
                 <div class="game-screen-buttons"> <!-- Контейнер для кнопок -->
-                    <button class="btn btn-blue" id="newGameBtnGameScreen">Нова гра</button>
-                    <button class="btn btn-red" id="backToStartBtn">Головне меню</button>
+                    <button class="btn btn-blue" id="newGameBtnGameScreen">New Game</button>
+                    <button class="btn btn-red" id="backToStartBtn">Main Menu</button>
                 </div>
             </div>
         </div>
+    </div>
+
+    <div class="credit-bar">
+        <a href="https://apex-developing.github.io/" target="_blank" rel="noreferrer">Created by Sergii Trynchuk</a>
     </div>
     
     <script src="map.js"></script>

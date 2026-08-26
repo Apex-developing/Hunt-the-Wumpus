@@ -24,6 +24,22 @@ h1 {
   margin-bottom: 20px; /* Зменшимо нижній відступ */
 }
 
+.credit-bar {
+  text-align: center;
+  margin-top: 20px;
+  padding: 12px 0 4px;
+}
+
+.credit-bar a {
+  color: #ffcc00;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.credit-bar a:hover {
+  text-decoration: underline;
+}
+
 .hidden-during-game {
   display: none !important; /* !important для гарантії, якщо є інші стилі */
 }

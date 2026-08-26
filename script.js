@@ -36,32 +36,32 @@ document.addEventListener('DOMContentLoaded', function() {
     let arcadeDirsContainer = null; // Контейнер для кнопок напрямків
     
     const wumpusChaseMessages = [
-      "ВАМПУС! Ви спалохали Вампуса і він кинувся на вас з темряви печери. Ваші останки стануть ще однією легендою цих похмурих глибин. Гра закінчена.",
-      "Раптом з одного з тунелів доноситься розлючене ричання... Це ВАМПУС! Він увірвався у вашу печеру і не залишив вам жодного шансу. Ваша пригода закінчилася.",
-      "Ваш постріл розбудив звіра! ВАМПУС мчить до вас у шаленому гніві і розриває на частини перш ніж ви встигаєте зреагувати. Кінець історії.",
-      "Грізне ричання відлунює печерами... ВАМПУС прокинувся! Він знаходить вас за лічені секунди і жорстоко карає за спробу нападу. Гра закінчена.",
-      "Ви чуєте стукіт важезних кроків... ВАМПУС йде! Розлючений вашим пострілом, він врешті знайшов вас. Ваша доля вирішена миттєво. Гра закінчена."
+      "WUMPUS! You startled the Wumpus and it lunged at you from the darkness of the cave. Your remains will become another legend of these gloomy depths. Game over.",
+      "Suddenly, a furious roar echoes from one of the tunnels... It's the WUMPUS! It burst into your cave and left you with no chance at all. Your adventure is over.",
+      "Your shot woke the beast! The WUMPUS charges at you in a frenzy and tears you apart before you can react. The end of the story.",
+      "A terrifying roar echoes through the caves... The WUMPUS is awake! It finds you in seconds and cruelly punishes your attack. Game over.",
+      "You hear the sound of massive footsteps... The WUMPUS is coming! Enraged by your shot, it finally found you. Your fate is sealed in an instant. Game over."
     ];
 
     const wumpusDeathMessages = [
-        "З темряви печери на вас вистрибує величезний, смердючий ВАМПУС! Його гострі ікла впиваються у вашу плоть... Яка прикрість, ваша пригода закінчилася трагічно. RIP.",
-        "Жахливий рев оглушує вас, і перш ніж ви встигаєте зреагувати, ВАМПУС розриває вас на шматки. Кінець шляху, шукачу пригод.",
-        "Ви бачите лише блиск червоних очей у темряві... а потім гострий біль. ВАМПУС знайшов свою вечерю. Гра закінчена.",
-        "Сморід стає нестерпним, і раптом з'являється ВАМПУС! Ваша мандрівка цими печерами завершена.",
-        "ВАМПУС! Його пазурі не залишають вам шансу. Ваші останки стануть ще однією легендою цих похмурих глибин. Гра закінчена."
+        "A huge, stinking WUMPUS leaps at you from the cave's darkness! Its sharp fangs sink into your flesh... What a tragedy, your adventure ends in misery. RIP.",
+        "A horrifying roar deafens you, and before you can react, the WUMPUS tears you apart. The path ends here, adventurer.",
+        "You only see the glint of red eyes in the darkness... then a sharp pain. The WUMPUS found its dinner. Game over.",
+        "The stench becomes unbearable, and suddenly the WUMPUS appears! Your journey through these caves is over.",
+        "WUMPUS! Its claws leave you no chance. Your remains will become another legend of these gloomy depths. Game over."
       ];
   
     const pitFallMessages = [
-      "Під ногами раптом зникає опора... ААААА! Ви летите у бездонну прірву! Тепер ваші кістки будуть лежати тут наступні століття разом з іншими невдахами-пригодниками...",
-      "Несподіваний протяг, і земля йде з-під ніг! Ви падаєте в темну, холодну прірву. Ваша історія тут закінчується.",
-      "Один необережний крок, і ви відчуваєте лише порожнечу під собою. Прірва поглинає вас. Гра закінчена.",
-      "Здавалося, це безпечний шлях, але підлога провалюється! Ви летите вниз, у невідомість прірви. Спочивайте з миром.",
-      "Крик відлунює від стін, коли ви падаєте в глибочезну розколину. Прірва забрала ще одну жертву. Гра закінчена."
+      "The ground suddenly gives way beneath your feet... AAAAARGH! You fall into an endless pit! Your bones will lie here for centuries alongside other unlucky adventurers...",
+      "A sudden draft hits, and the ground falls away beneath you! You tumble into a dark, cold pit. Your story ends here.",
+      "One careless step, and you feel nothing but emptiness beneath you. The pit swallows you whole. Game over.",
+      "It seemed like a safe path, but the floor collapses beneath you! You plunge down into the unknown depths of the pit. Rest in peace.",
+      "Your scream echoes off the walls as you fall into a deep chasm. The pit claims another victim. Game over."
     ];
   
     function getRandomMessage(messagesArray) {
       if (!messagesArray || messagesArray.length === 0) {
-          return "Щось пішло не так..."; // Запасний варіант
+          return "Something went wrong..."; // Fallback
       }
       return messagesArray[Math.floor(Math.random() * messagesArray.length)];
     }
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateArrowCounterDisplay() {
         if (arrowCounterTextElement) {
             // Іконку 🏹 ми задали прямо в HTML, тому тут тільки текст
-            arrowCounterTextElement.textContent = `Стріли: ${arrowsLeft}/5`;
+            arrowCounterTextElement.textContent = `Arrows: ${arrowsLeft}/5`;
         }
     }
     
@@ -207,9 +207,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Створюємо початковий блок
         currentBlock = [
-            "Вітаємо у грі \"Полювання на Вампуса\"!",
-            "Ви знаходитесь у додекаедричній системі печер, де ховається страшний Вампус.",
-            "Ваша мета - знайти та вбити Вампуса, уникаючи небезпек."
+            "Welcome to \"Hunt the Wumpus\"!",
+            "You are in a dodecahedral cave system where a terrifying Wumpus is hiding.",
+            "Your goal is to find and kill the Wumpus while avoiding danger."
         ];
         
         // Видаляємо попередні аркадні кнопки, якщо вони є
@@ -253,19 +253,19 @@ document.addEventListener('DOMContentLoaded', function() {
         // Додаємо кнопки дій
         const moveBtn = document.createElement('a');
         moveBtn.className = 'arcade-btn arcade-btn-move';
-        moveBtn.textContent = 'Рухатись (Р)';
+        moveBtn.textContent = 'Move (R)';
         moveBtn.href = '#';
         moveBtn.addEventListener('click', function(e) {
             e.preventDefault();
             
             if (gameOver) {
-                addActionToCurrentBlock("Гра закінчена. Почніть нову гру.");
+                addActionToCurrentBlock("Game over. Start a new game.");
                 updateGameDisplay();
                 return;
             }
             
             addActionToCurrentBlock("> Р");
-            addActionToCurrentBlock("Ви вибрали рух.");
+            addActionToCurrentBlock("You chose to move.");
             currentMode = 'move';
             updateActionPrompt();
             // addDirectionButtons(); // Видалено, updateGameDisplay це зробить
@@ -274,25 +274,25 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const shootBtn = document.createElement('a');
         shootBtn.className = 'arcade-btn arcade-btn-shoot';
-        shootBtn.textContent = 'Стріляти (С)';
+        shootBtn.textContent = 'Shoot (S)';
         shootBtn.href = '#';
         shootBtn.addEventListener('click', function(e) {
             e.preventDefault();
             
             if (gameOver) {
-                addActionToCurrentBlock("Гра закінчена. Почніть нову гру.");
+                addActionToCurrentBlock("Game over. Start a new game.");
                 updateGameDisplay();
                 return;
             }
             
             if (arrowsLeft <= 0) {
-                addActionToCurrentBlock("У вас закінчились стріли!");
+                addActionToCurrentBlock("You are out of arrows!");
                 updateGameDisplay();
                 return;
             }
             
             addActionToCurrentBlock("> С");
-            addActionToCurrentBlock("Ви вибрали стрільбу.");
+            addActionToCurrentBlock("You chose to shoot.");
             currentMode = 'shoot';
             updateActionPrompt();
             // addDirectionButtons(); // Видалено, updateGameDisplay це зробить
@@ -349,23 +349,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (gameOver && wumpusPosition === playerPosition && hazardOutcome === null) {
             currentBlock.push(getRandomMessage(wumpusChaseMessages));
-            currentBlock.push("Гра закінчена. Натисніть 'Головне меню' і почніть нову гру.");
+            currentBlock.push("Game over. Click 'Main Menu' and start a new game.");
             return;
         } else if (hazardOutcome === 'wumpus_death') {
             currentBlock.push(getRandomMessage(wumpusDeathMessages));
-            currentBlock.push("Гра закінчена. Натисніть 'Головне меню' і почніть нову гру.");
+            currentBlock.push("Game over. Click 'Main Menu' and start a new game.");
           return; 
         } else if (hazardOutcome === 'wumpus_chase') {
             currentBlock.push(getRandomMessage(wumpusChaseMessages));
-            currentBlock.push("Гра закінчена. Натисніть 'Головне меню' і почніть нову гру.");
+            currentBlock.push("Game over. Click 'Main Menu' and start a new game.");
           return; 
         } else if (hazardOutcome === 'pit_death') {
             currentBlock.push(getRandomMessage(pitFallMessages));
-            currentBlock.push("Гра закінчена. Натисніть 'Головне меню' і почніть нову гру.");
+            currentBlock.push("Game over. Click 'Main Menu' and start a new game.");
             return; 
         }
         // Якщо не було миттєвої смерті від hazardOutcome або погоні Вампуса, показуємо локацію
-      currentBlock.push(`Ви в печері ${playerPosition}.`);
+      currentBlock.push(`You are in cave ${playerPosition}.`);
 
   
         // Якщо гравець не помер, показуємо відчуття
@@ -374,15 +374,15 @@ document.addEventListener('DOMContentLoaded', function() {
         const nearbyBats = isSomethingNearby(playerPosition, ...bats);
         
         if (nearbyWumpus) {
-            currentBlock.push("Ви відчуваєте огидний сморід Вампуса!");
+            currentBlock.push("You smell the awful stench of the Wumpus!");
         }
         
         if (nearbyPits) {
-            currentBlock.push("Ви відчуваєте холодний протяг із прірви неподалік!");
+            currentBlock.push("You feel a cold draft from a pit nearby!");
         }
         
         if (nearbyBats) {
-            currentBlock.push("Ви чуєте писк кажанів-велетнів!");
+            currentBlock.push("You hear the squeak of giant bats!");
         }
         
         // Перевіряємо, чи гра закінчена з інших причин
@@ -390,15 +390,15 @@ document.addEventListener('DOMContentLoaded', function() {
             // Переконуємося, що повідомлення "Гра закінчена" не дублюється,
             // якщо воно вже було додано разом з повідомленням про смерть/перемогу.
             if (currentBlock.length === 0 || (!currentBlock[currentBlock.length - 1].includes("Гра закінчена.") && !currentBlock[currentBlock.length - 1].includes("ви перемогли!"))) {
-              currentBlock.push("Гра закінчена. Натисніть 'Головне меню' і почніть нову гру.");
+              currentBlock.push("Game over. Click 'Main Menu' and start a new game.");
             }
        } else {
             // Інформація про тунелі
-            currentBlock.push(`Тунелі ведуть до печер: ${connections[playerPosition - 1].join(", ")}.`);
+            currentBlock.push(`The tunnels lead to caves: ${connections[playerPosition - 1].join(", ")}.`);
             // Інформація про стріли
-            currentBlock.push(`У вас залишилось ${arrowsLeft} стріл.`);
+            currentBlock.push(`You have ${arrowsLeft} arrows left.`);
             // Вибір дії (завжди показуємо вибір дії після переносу кажанами)
-            currentBlock.push("Виберіть дію:");
+            currentBlock.push("Choose an action:");
         }
     }
     
@@ -479,13 +479,13 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Додаємо нову підказку
         if (gameOver) {
-            currentBlock.push("Гра закінчена. Натисніть 'Головне меню' і почніть нову гру.");
+            currentBlock.push("Game over. Click 'Main Menu' and start a new game.");
         } else if (currentMode === null) {
-            currentBlock.push("Виберіть дію:");
+            currentBlock.push("Choose an action:");
         } else if (currentMode === 'move') {
-            currentBlock.push("Виберіть печеру, куди бажаєте рухатись:");
+            currentBlock.push("Choose the cave you want to move to:");
         } else if (currentMode === 'shoot') {
-            currentBlock.push("Виберіть печеру, куди бажаєте стріляти:");
+            currentBlock.push("Choose the cave you want to shoot at:");
         }
         
         // Оновлюємо блок у списку блоків
@@ -497,19 +497,19 @@ document.addEventListener('DOMContentLoaded', function() {
         const caveNumber = parseInt(cave);
         
         if (isNaN(caveNumber) || caveNumber < 1 || caveNumber > 20) {
-            addActionToCurrentBlock("Помилка: Введіть правильний номер печери (1-20).");
+            addActionToCurrentBlock("Error: Enter a valid cave number (1-20).");
             updateGameDisplay();
             return;
         }
         
         if (!connections[playerPosition - 1].includes(caveNumber)) {
-            addActionToCurrentBlock(`Неможливо рухатись до печери ${caveNumber}. Вона не з'єднана з вашою поточною печерою.`);
+            addActionToCurrentBlock(`You cannot move to cave ${caveNumber}. It is not connected to your current cave.`);
             updateGameDisplay();
             return;
         }
         
         // Додаємо інформацію про рух
-        addActionToCurrentBlock(`Ви рухаєтесь до печери ${caveNumber}.`);
+        addActionToCurrentBlock(`You move to cave ${caveNumber}.`);
         
         // Змінюємо позицію гравця
         playerPosition = caveNumber;
@@ -540,8 +540,8 @@ document.addEventListener('DOMContentLoaded', function() {
       function handleBatsTransport() {
         // Додаємо повідомлення про кажанів до поточного блоку
         // (цей блок був створений перед викликом movePlayer або іншою дією, що призвела до зустрічі з кажанами)
-        addActionToCurrentBlock("ШШШШ! З темряви налітає зграя гігантських кажанів!");
-        addActionToCurrentBlock("Вони хапають вас своїми кігтистими лапами...");
+        addActionToCurrentBlock("SSSSHHH! A swarm of giant bats swoops out of the darkness!");
+        addActionToCurrentBlock("They grab you with their clawed feet...");
 
         const oldPosition = playerPosition;
         do {
@@ -549,7 +549,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } while (playerPosition === oldPosition);
         
         exploredCaves.add(playerPosition); // Позначаємо нову печеру як розвідану
-        addActionToCurrentBlock(`Вони перенесли вас до печери ${playerPosition}.`);
+        addActionToCurrentBlock(`They carried you to cave ${playerPosition}.`);
         return checkHazards(); // Повертаємо результат небезпеки в новій локації
     }
 
@@ -580,19 +580,19 @@ document.addEventListener('DOMContentLoaded', function() {
         const caveNumber = parseInt(cave);
         
         if (isNaN(caveNumber) || caveNumber < 1 || caveNumber > 20) {
-            addActionToCurrentBlock("Помилка: Введіть правильний номер печери (1-20).");
+            addActionToCurrentBlock("Error: Enter a valid cave number (1-20).");
             updateGameDisplay();
             return;
         }
         
         if (!connections[playerPosition - 1].includes(caveNumber)) {
-            addActionToCurrentBlock(`Неможливо стріляти в печеру ${caveNumber}. Вона не з'єднана з вашою поточною печерою.`);
+            addActionToCurrentBlock(`You cannot shoot at cave ${caveNumber}. It is not connected to your current cave.`);
             updateGameDisplay();
             return;
         }
         
         // Додаємо інформацію про стрільбу
-        addActionToCurrentBlock(`Ви випускаєте стрілу в печеру ${caveNumber}!`);
+        addActionToCurrentBlock(`You fire an arrow into cave ${caveNumber}!`);
         
         // Зменшуємо кількість стріл
         arrowsLeft--;
@@ -600,17 +600,17 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Перевіряємо влучення
         if (caveNumber === wumpusPosition) {
-            addActionToCurrentBlock("ВИ ВЛУЧИЛИ У ВАМПУСА! Вітаємо, ви перемогли!");
+            addActionToCurrentBlock("YOU HIT THE WUMPUS! Congratulations, you win!");
             gameOver = true;
         } else {
-            addActionToCurrentBlock("Стріла пролетіла повз Вампуса.");
+            addActionToCurrentBlock("The arrow flies past the Wumpus.");
             
             // 75% шанс, що Вампус прокинеться і переміститься
             if (Math.random() < 0.75) {
                 const wumpusNeighbors = connections[wumpusPosition - 1];
                 wumpusPosition = wumpusNeighbors[getRandomNumber(0, 2)];
                 
-                addActionToCurrentBlock("Ваша стріла стурбувала Вампуса, і він переміщується до іншої печери.");
+                addActionToCurrentBlock("Your arrow disturbed the Wumpus, and it moves to another cave.");
                 
                 // Перевірка, чи Вампус переміщується до гравця
                 if (wumpusPosition === playerPosition) {
@@ -622,7 +622,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Перевірка, чи закінчились стріли
             if (arrowsLeft <= 0 && !gameOver) {
-                addActionToCurrentBlock("У вас закінчились стріли! Ви не можете більше полювати на Вампуса. Гра закінчена.");
+                addActionToCurrentBlock("You are out of arrows! You can no longer hunt the Wumpus. Game over.");
                 gameOver = true;
             }
         }
@@ -654,7 +654,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Якщо гра закінчена, повідомляємо про це
         if (gameOver) {
-            addActionToCurrentBlock("Гра закінчена. Натисніть 'Головне меню' і почніть нову гру.");
+            addActionToCurrentBlock("Game over. Click 'Main Menu' and start a new game.");
             updateGameDisplay();
             return;
         }
@@ -671,25 +671,25 @@ document.addEventListener('DOMContentLoaded', function() {
         // Обробка команд
         // Ці команди тепер не будуть викликатися через текстовий ввід.
         // Їх функціонал або дублюється кнопками, або доступний з меню.
-        if (input === 'Р' || input === 'P' || input === 'R') {
-            addActionToCurrentBlock("Ви вибрали рух.");
+        if (input === 'M' || input === 'R' || input === 'P') {
+            addActionToCurrentBlock("You chose to move.");
             currentMode = 'move';
             // updateActionPrompt(); // updateGameDisplay зробить це через addStatusToCurrentBlock в новому блоці або оновленому
             updateGameDisplay();
-        } else if (input === 'С' || input === 'C' || input === 'S') {
+        } else if (input === 'S' || input === 'C') {
             if (arrowsLeft <= 0) {
-                addActionToCurrentBlock("У вас закінчились стріли!");
+                addActionToCurrentBlock("You are out of arrows!");
             } else {
-                addActionToCurrentBlock("Ви вибрали стрільбу.");
+                addActionToCurrentBlock("You chose to shoot.");
                 currentMode = 'shoot';
             }
             updateActionPrompt();
             updateGameDisplay();
-        } else if (input === 'Д' || input === 'D') {
-            addActionToCurrentBlock(`Доступні тунелі ведуть до печер: ${connections[playerPosition - 1].join(", ")}.`);
+        } else if (input === 'T' || input === 'D') {
+            addActionToCurrentBlock(`Available tunnels lead to caves: ${connections[playerPosition - 1].join(", ")}.`);
             updateGameDisplay();
-        } else if (input === 'І' || input === 'I') {
-            addActionToCurrentBlock("Показано інструкції (дивіться в нижній частині екрана).");
+        } else if (input === 'I') {
+            addActionToCurrentBlock("Instructions shown (see the bottom of the screen).");
             instructionsContainer.style.display = 'block';
             updateGameDisplay();
         } else if (input === 'Н' || input === 'N') {
@@ -704,11 +704,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 } else if (currentMode === 'shoot') {
                     shootArrow(input);
                 } else {
-                    addActionToCurrentBlock("Спочатку виберіть дію: Рухатись (Р) чи Стріляти (С).");
+                    addActionToCurrentBlock("Choose an action first: Move or Shoot.");
                     updateGameDisplay();
                 }
             } else {
-                addActionToCurrentBlock("Невідома команда. Спробуйте 'Р' (рухатись), 'С' (стріляти), 'Д' (тунелі) або 'І' (інструкції).");
+                addActionToCurrentBlock("Unknown command. Try 'M' (move), 'S' (shoot), 'T' (tunnels), or 'I' (instructions).");
                 updateGameDisplay();
             }
         }
